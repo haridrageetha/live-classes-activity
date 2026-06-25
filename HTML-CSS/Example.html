@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>HTML</h1>
+    <template id ="myTemplate">
+        <div class ="card">
+            <h2>Name</h2>
+            <p>Role</p>
+        </div>
+    </template>
+
+    <script>
+        //access template
+        const template = document.getElementById("myTemplate");
+        const  clone = template.content.cloneNode(true);
+
+        document.body.appendChild(clone);
+    </script>
+</body>
+</html>

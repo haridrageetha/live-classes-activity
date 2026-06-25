@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Products</title>
+
+    <style>
+
+        .product{
+            border:1px solid black;
+            padding:20px;
+            margin:10px;
+            width:200px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Product List</h1>
+
+<div id="products"></div>
+
+<template id="productTemplate">
+
+    <div class="product">
+
+        <h2 class="title"></h2>
+
+        <p class="price"></p>
+
+        <button class="buyBtn">Buy Now</button>
+
+    </div>
+
+</template>
+
+<script>
+
+const products = [
+
+    {
+        title:"Laptop",
+        price:75000
+    },
+
+    {
+        title:"Mobile",
+        price:25000
+    },
+
+    {
+        title:"Keyboard",
+        price:2000
+    }
+
+];
+
+const template =
+document.getElementById("productTemplate");
+
+const container =
+document.getElementById("products");
+
+products.forEach(product => {
+
+    const clone =
+    template.content.cloneNode(true);
+
+    clone.querySelector(".title").textContent =
+    product.title;
+
+    clone.querySelector(".price").textContent =
+    "₹" + product.price;
+
+    clone.querySelector(".buyBtn")
+    .addEventListener("click", () => {
+
+        alert(product.title + " Purchased");
+
+    });
+
+    container.appendChild(clone);
+
+});
+
+</script>
+
+</body>
+</html>

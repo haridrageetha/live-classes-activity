@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Local Storage Example</h1>
+    <input type="text" id="username">
+    <button onclick="saveData()">
+        Save
+    </button>
+    <button onclick="getData()">
+        Get
+    </button>
+
+    <p id="output"></p>
+
+    <script>
+
+        function saveData(){
+            let name = document
+            .getElementById("username")
+            .value;
+
+            sessionStorage.setItem("username", name)
+
+            alert("Data Saved")
+        }
+
+        function getData(){
+            let name =
+        sessionStorage.getItem("username");
+
+        document.getElementById("output").innerHTML =
+        "Stored Name: " + name;
+        }
+        
+        function removeData(){
+            let name =
+        sessionStorage.getItem("username");
+
+        document.getElementById("output").innerHTML =
+        "data removed";
+        }
+    </script>
+</body>
+</html>

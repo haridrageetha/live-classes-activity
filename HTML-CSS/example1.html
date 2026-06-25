@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Cards</title>
+
+    <style>
+
+        .card{
+            border:1px solid gray;
+            padding:15px;
+            margin:10px;
+            width:250px;
+            border-radius:10px;
+            background:#f5f5f5;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h1>Employee List</h1>
+
+<div id="container"></div>
+
+<!-- Template -->
+<template id="employeeTemplate">
+
+    <div class="card">
+
+        <h2 class="name"></h2>
+
+        <p class="designation"></p>
+
+        <button>View Profile</button>
+
+    </div>
+
+</template>
+
+<script>
+
+    const employees = [ // Array of Object
+
+        {
+            name:"Amol",
+            designation:"Java Developer"
+        },
+
+        {
+            name:"Ravi",
+            designation:"Angular Developer"
+        },
+
+        {
+            name:"Sneha",
+            designation:"Python Developer"
+        }
+
+    ];
+
+    const template = document.getElementById("employeeTemplate");
+
+    const container = document.getElementById("container");
+
+    employees.forEach(emp => {
+
+        // Clone template
+        const clone = template.content.cloneNode(true);
+
+        // Modify cloned content
+        clone.querySelector(".name").textContent = emp.name;
+
+        clone.querySelector(".designation").textContent =
+            emp.designation;
+
+        // Append to container
+        container.appendChild(clone);
+
+    });
+
+</script>
+
+</body>
+</html>
